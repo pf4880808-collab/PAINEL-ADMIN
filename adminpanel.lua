@@ -205,9 +205,16 @@ end)
 local function injetarUI(player)
     if not ADMIN_IDS[player.UserId] then return end
 
+    local pg = player:WaitForChild("PlayerGui")
+
+    -- Evita duplicar se já existir
+    if pg:FindFirstChild("AdminPanelUI") then return end
+
     local ls = Instance.new("LocalScript")
     ls.Name = "AdminPanelUI"
     ls.Source = UI_CODE
+    ls.Parent = pg
+end
 
     -- LocalScript precisa estar no PlayerGui ou PlayerScripts do cliente
     -- Usamos uma abordagem via StarterPlayerScripts clonando pra cada admin
